@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monitor Calibration – Full-Length Bars</title>
+  <style>
+    :root {
+      --font: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg: #111;
+      --panel: #1a1a1a;
+      --border: #333;
+      --text: #ddd;
+      --muted: #aaa;
+      --bar-h: 100px;     /* height for primary bars */
+      --step-h: 50px;    /* height for grayscale bars */
+      --near-h: 50px;    /* height for near-black/white bars */
+      --gap: 6px;
+      --pad: 16px;
+      --maxw: 3960px;     /* content width */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    p { margin: 0 0 16px; color: #bbb; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--pad);
+      margin: 16px 0 24px;
+    }
+
+    .label { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* Full-length bar base */
+    .bar {
+      width: 100%;
+      border: 1px solid #444;
+      border-radius: 6px;
+    }
+
+    /* Sections */
+    .stack { display: flex; flex-direction: column; gap: var(--gap); }
+
+    /* Heights per section */
+    .primary .bar { height: var(--bar-h); }
+    .grayscale .bar { height: var(--step-h); }
+    .near .bar { height: var(--near-h); }
+
+    /* Colors */
+    .red   { background: rgb(255, 0, 0); }
+    .green { background: rgb(0, 255, 0); }
+    .blue  { background: rgb(0, 0, 255); }
+    .black { background: rgb(0, 0, 0); }
+    .white { background: rgb(255, 255, 255); }
+
+    /* Footer tip */
+    .footer { margin-top: 24px; font-size: 12px; color: #888; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Monitor calibration – full-length bars</h1>
+    <p>Use these full-width bars to evaluate primary color purity, grayscale separation, and near-black/near-white contrast across your display.</p>
+
+    <div class="panel primary">
+      <h2>Primary color and neutral bars</h2>
+      <div class="stack">
+        <div class="bar red"   title="Red: RGB(255, 0, 0)"></div>
+        <div class="bar green" title="Green: RGB(0, 255, 0)"></div>
+        <div class="bar blue"  title="Blue: RGB(0, 0, 255)"></div>
+        <div class="bar black" title="Black: RGB(0, 0, 0)"></div>
+        <div class="bar white" title="White: RGB(255, 255, 255)"></div>
+      </div>
+      <div class="label">Bars should look pure with no tint or banding. Black should be deep; white should be neutral.</div>
+    </div>
+
+    <div class="panel grayscale">
+      <h2>Grayscale ramp (0–255)</h2>
+      <div class="stack">
+        <!-- 16 evenly spaced steps across 0–255 -->
+        <div class="bar" style="background: rgb(0,0,0)" title="0"></div>
+        <div class="bar" style="background: rgb(17,17,17)" title="17"></div>
+        <div class="bar" style="background: rgb(34,34,34)" title="34"></div>
+        <div class="bar" style="background: rgb(51,51,51)" title="51"></div>
+        <div class="bar" style="background: rgb(68,68,68)" title="68"></div>
+        <div class="bar" style="background: rgb(85,85,85)" title="85"></div>
+        <div class="bar" style="background: rgb(102,102,102)" title="102"></div>
+        <div class="bar" style="background: rgb(119,119,119)" title="119"></div>
+        <div class="bar" style="background: rgb(136,136,136)" title="136"></div>
+        <div class="bar" style="background: rgb(153,153,153)" title="153"></div>
+        <div class="bar" style="background: rgb(170,170,170)" title="170"></div>
+        <div class="bar" style="background: rgb(187,187,187)" title="187"></div>
+        <div class="bar" style="background: rgb(204,204,204)" title="204"></div>
+        <div class="bar" style="background: rgb(221,221,221)" title="221"></div>
+        <div class="bar" style="background: rgb(238,238,238)" title="238"></div>
+        <div class="bar" style="background: rgb(255,255,255)" title="255"></div>
+      </div>
+      <div class="label">You should be able to distinguish each bar without them blending. Look for smooth transitions with no color tint.</div>
+    </div>
+
+    <div class="panel near">
+      <h2>Near-black and near-white contrast bars</h2>
+      <div class="stack" aria-label="Near-black bars">
+        <div class="bar" style="background: rgb(0,0,0)" title="0"></div>
+        <div class="bar" style="background: rgb(3,3,3)" title="3"></div>
+        <div class="bar" style="background: rgb(6,6,6)" title="6"></div>
+        <div class="bar" style="background: rgb(9,9,9)" title="9"></div>
+        <div class="bar" style="background: rgb(12,12,12)" title="12"></div>
+        <div class="bar" style="background: rgb(15,15,15)" title="15"></div>
+        <div class="bar" style="background: rgb(18,18,18)" title="18"></div>
+        <div class="bar" style="background: rgb(21,21,21)" title="21"></div>
+        <div class="bar" style="background: rgb(24,24,24)" title="24"></div>
+        <div class="bar" style="background: rgb(27,27,27)" title="27"></div>
+        <div class="bar" style="background: rgb(30,30,30)" title="30"></div>
+        <div class="bar" style="background: rgb(33,33,33)" title="33"></div>
+      </div>
+
+      <div class="stack" aria-label="Near-white bars" style="margin-top: 10px;">
+        <div class="bar" style="background: rgb(222,222,222)" title="222"></div>
+        <div class="bar" style="background: rgb(225,225,225)" title="225"></div>
+        <div class="bar" style="background: rgb(228,228,228)" title="228"></div>
+        <div class="bar" style="background: rgb(231,231,231)" title="231"></div>
+        <div class="bar" style="background: rgb(234,234,234)" title="234"></div>
+        <div class="bar" style="background: rgb(237,237,237)" title="237"></div>
+        <div class="bar" style="background: rgb(240,240,240)" title="240"></div>
+        <div class="bar" style="background: rgb(243,243,243)" title="243"></div>
+        <div class="bar" style="background: rgb(246,246,246)" title="246"></div>
+        <div class="bar" style="background: rgb(249,249,249)" title="249"></div>
+        <div class="bar" style="background: rgb(252,252,252)" title="252"></div>
+        <div class="bar" style="background: rgb(255,255,255)" title="255"></div>
+      </div>
+
+      <div class="label">On a properly tuned display, you should see slight separation among the darkest and brightest bars (not all crushed or blown out).</div>
+    </div>
+
+    <div class="footer">
+      Tip: View full-screen, disable “vivid/dynamic” modes, and set brightness so near-black bars are distinct but not gray.
+    </div>
+  </div>
+</body>
+</html>
